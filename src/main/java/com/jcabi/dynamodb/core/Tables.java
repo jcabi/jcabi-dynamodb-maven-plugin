@@ -78,6 +78,9 @@ public final class Tables {
      * @throws IOException if something goes wrong
      */
     public void create() throws IOException {
+        if (this.locations == null || this.locations.isEmpty()) {
+            return;
+        }
         final AmazonDynamoDB aws = AmazonDynamoDBClientBuilder
             .standard().withEndpointConfiguration(
                 new AwsClientBuilder.EndpointConfiguration(
